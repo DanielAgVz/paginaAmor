@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../styles/san-valentinStyle.css";
 
 // Imágenes que están en public
