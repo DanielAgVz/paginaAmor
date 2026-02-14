@@ -1,0 +1,196 @@
+/* ==========================
+   PÁGINA FELIZ AÑO 🎆
+========================== */
+
+.newyear-page {
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #140022, #000);
+  overflow-x: hidden;
+}
+
+
+/* 🎉 TÍTULO */
+.newyear-title {
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+  text-shadow: 0 0 20px #ffeb3b, 0 0 40px #ff9800;
+  z-index: 2;
+}
+
+
+/* 🎆 CONTENEDORES */
+.fireworks {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+}
+
+.fireworks.left {
+  left: 0;
+}
+
+.fireworks.right {
+  right: 0;
+}
+
+.newyear-subtitle {
+  margin-top: 16px;
+  font-size: 1.6rem;
+  color: #ffb6c1;
+  text-align: center;
+  text-shadow: 0 0 15px rgba(255, 182, 193, 0.8);
+  z-index: 2;
+}
+
+
+/* 💥 PARTÍCULAS */
+.fireworks span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: gold;
+  opacity: 0;
+  animation: firework-explode 2.5s infinite;
+}
+
+.hero-section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column; /* 👈 ESTA ES LA CLAVE */
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+
+.scroll-section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  align-items: center;
+}
+
+.scroll-card {
+  max-width: 420px;
+  text-align: center;
+  color: white;
+}
+
+.scroll-card img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.scroll-card p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+}
+
+/* ✉️ CONTENEDOR CARTA */
+.letter-container {
+  display: flex;
+  justify-content: center;
+  margin: 100px 0;
+}
+
+.letter-button {
+  font-size: 4rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 10px gold);
+}
+
+/* 🌙 FONDO MODAL */
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* 💌 CARTA */
+.letter-modal {
+  background: linear-gradient(135deg, #fffaf0, #ffe4e1);
+  padding: 50px 40px;
+  border-radius: 20px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255, 182, 193, 0.6);
+  transform-style: preserve-3d;
+}
+
+.letter-modal h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.letter-modal p {
+  font-size: 1.4rem;
+  color: #b0004d;
+  font-weight: 600;
+}
+
+.spotify-link {
+  display: block;
+  margin-top: 16px;
+  padding: 12px;
+  text-align: center;
+  background: #1db954;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 5px 20px rgba(29, 185, 84, 0.5);
+}
+
+
+
+/* Direcciones + delays */
+.fireworks span:nth-child(1)  { --x: -80; --y: -60; animation-delay: 0s; }
+.fireworks span:nth-child(2)  { --x: -40; --y: -90; animation-delay: .3s; }
+.fireworks span:nth-child(3)  { --x: 0;   --y: -100; animation-delay: .6s; }
+.fireworks span:nth-child(4)  { --x: 40;  --y: -90; animation-delay: .9s; }
+.fireworks span:nth-child(5)  { --x: 80;  --y: -60; animation-delay: 1.2s; }
+.fireworks span:nth-child(6)  { --x: -100;--y: 0;   animation-delay: 1.5s; }
+.fireworks span:nth-child(7)  { --x: 100; --y: 0;   animation-delay: 1.8s; }
+.fireworks span:nth-child(8)  { --x: -80; --y: 60;  animation-delay: 2.1s; }
+.fireworks span:nth-child(9)  { --x: -40; --y: 90;  animation-delay: 2.4s; }
+.fireworks span:nth-child(10) { --x: 0;   --y: 100; animation-delay: 2.7s; }
+.fireworks span:nth-child(11) { --x: 40;  --y: 90;  animation-delay: 3s; }
+.fireworks span:nth-child(12) { --x: 80;  --y: 60;  animation-delay: 3.3s; }
+
+/* 🎇 Animación */
+@keyframes firework-explode {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(
+      calc(-50% + var(--x) * 1px),
+      calc(-50% + var(--y) * 1px)
+    ) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--x) * 1.4px),
+      calc(-50% + var(--y) * 1.4px)
+    ) scale(1.3);
+  }
+}
